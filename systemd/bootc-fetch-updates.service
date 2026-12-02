@@ -2,7 +2,11 @@
 Description=Fetch bootc updates
 Documentation=man:bootc(8)
 ConditionPathExists=/run/ostree-booted
+StartLimitIntervalSec=1h
+StartLimitBurst=3
 
 [Service]
 Type=oneshot
 ExecStart=/usr/bin/bootc upgrade --quiet
+Restart=on-failure
+RestartSec=10min
